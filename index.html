@@ -1,3 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Dr Anusha's Hair Secrets – home-made hair oil with rosemary, tulsi, amla and black cumin in coconut oil. 100 ml ₹250. Order by UPI or WhatsApp.">
+<meta name="theme-color" content="#7A3A12">
+<meta property="og:title" content="Dr Anusha's Hair Secrets">
+<meta property="og:description" content="Home-made hair oil, 100 ml ₹250. Order by UPI or WhatsApp +91 94972 82456.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Dr Anusha's Hair Secrets</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +54,7 @@ header.top .wrap { display: flex; align-items: center; gap: 16px; padding-block:
 nav.links { display: flex; gap: 22px; margin-left: auto; font-size: 14px; font-weight: 500; }
 nav.links a { text-decoration: none; color: var(--ink); }
 nav.links a:hover { color: var(--brown); text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 15px/1 var(--f-body); padding: 14px 22px; border-radius: 999px; border: 2px solid transparent; cursor: pointer; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease, background .15s; }
+.btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 15px/1 var(--f-body); padding: 14px 22px; border-radius: 999px; border: 2px solid transparent; cursor: pointer; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease, background .15s; }
 .btn:hover { transform: translateY(-1px); }
 .btn-primary { background: var(--brown); color: var(--cream); box-shadow: 0 6px 0 var(--brown-deep); }
 .btn-primary:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--brown-deep); }
@@ -139,7 +149,7 @@ form.details { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; ma
 .field { display: grid; gap: 6px; min-width: 0; }
 .field.full { grid-column: 1 / -1; }
 .field label { font-size: 13px; font-weight: 600; color: var(--ink); }
-.field input, .field textarea { font: 15px var(--f-body); color: var(--ink); background: var(--cream); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; }
+.field input, .field textarea { font: 16px var(--f-body); min-height: 48px; color: var(--ink); background: var(--cream); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; }
 .field textarea { resize: vertical; min-height: 84px; }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--brown); box-shadow: 0 0 0 3px var(--yellow-soft); }
 .field .err { font-size: 12px; color: #A1261B; min-height: 1em; }
@@ -195,14 +205,51 @@ footer .logo { color: var(--yellow); }
 footer p { font-size: 13px; opacity: .8; }
 @media (min-width: 761px) { footer { padding-block: 36px; } }
 
+/* phone readability */
+@media (max-width: 600px) {
+  body { font-size: 17px; line-height: 1.65; }
+  .logo { font-size: 23px; }
+  .sample { font-size: 14px; }
+  .eyebrow { font-size: 13px; }
+  .hero p.lead, .sec-head p { font-size: 17px; }
+  .price { font-size: 40px; }
+  .cta-row .btn { flex: 1 1 100%; font-size: 17px; padding: 16px 22px; }
+  .story .fact dd { font-size: 17px; }
+  .ing p, .steps span, .small, .lines .hint { font-size: 15px; }
+  .ing h3 { font-size: 19px; }
+  .ing .disc { width: 96px; }
+  .chip { font-size: 14px; }
+  .lines { font-size: 16px; }
+  .field label { font-size: 15px; }
+  .field .err { font-size: 14px; }
+  .pay-tabs { display: grid; grid-template-columns: 1fr; }
+  .pay-tabs button { font-size: 16px; padding: 14px 16px; text-align: left; }
+  .panel { padding: 20px 16px; }
+  .hero .wrap { gap: 18px; padding-block: 24px 40px; }
+  .hero-art svg.bottle { width: min(140px, 38vw); }
+  .hero-art .halo { width: 70%; }
+  .badge { width: 92px; right: 4%; top: 4%; box-shadow: 0 0 0 6px var(--yellow); }
+  .badge b { font-size: 24px; } .badge span { font-size: 10px; }
+  .hero h1 { font-size: 52px; }
+  .panel .btn { width: 100%; }
+  .qr canvas, .qr img { width: 220px; height: 220px; }
+  .upi-id code { font-size: 16px; }
+  .qty button { width: 48px; height: 48px; }
+  .contact .card p { font-size: 17px; }
+  footer p { font-size: 14px; }
+}
+
 /* mobile buy bar */
-.buybar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; background: var(--brown-deep); color: var(--cream); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: none; align-items: center; justify-content: space-between; gap: 12px; }
+.buybar { transition: transform .25s ease; position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; background: var(--brown-deep); color: var(--cream); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: none; align-items: center; justify-content: space-between; gap: 12px; }
 .buybar b { font-size: 20px; }
 .buybar span { font-size: 12px; opacity: .8; display: block; }
 @media (max-width: 760px) { .buybar { display: flex; } }
 
 .toast { position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--cream); padding: 10px 18px; border-radius: 999px; font-size: 14px; z-index: 20; }
 </style>
+</head>
+<body>
+
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -455,7 +502,7 @@ footer p { font-size: 13px; opacity: .8; }
   </div>
 </footer>
 
-<div class="buybar"><div><b>₹250</b><span>100 ml · Home-made Hair Oil</span></div><a class="btn btn-yellow btn-sm" href="#order">Buy now</a></div>
+<div class="buybar" id="buybar"><div><b>₹250</b><span>100 ml · Home-made Hair Oil</span></div><a class="btn btn-yellow btn-sm" href="#order">Buy now</a></div>
 <div class="toast" id="toast" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -596,5 +643,14 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
   } catch (err) { toast("Select and copy: " + text); }
 }));
 
+// hide the bottom buy bar while the order form is on screen
+try {
+  new IntersectionObserver((es) => { $("buybar").style.transform = es[0].isIntersecting ? "translateY(120%)" : ""; }, { threshold: 0.05 })
+    .observe($("order"));
+} catch (err) {}
+
 update();
 </script>
+
+</body>
+</html>
