@@ -266,7 +266,7 @@ footer p { font-size: 13px; opacity: .8; }
         <h1><span>Dr Anusha's</span><span>Hair Secrets</span></h1>
         <div class="tag">Your haircare solution</div>
         <p class="lead">A home-made blend of rosemary, tulsi, amla and black cumin in pure coconut oil, prepared in small batches in Palakkad.</p>
-        <div class="price-row"><div class="price">₹250<small>for 100 ml</small></div></div>
+        <div class="price-row"><div class="price">₹250<small>for 100 ml · plus delivery</small></div></div>
         <div class="cta-row">
           <a class="btn btn-primary" href="#order">Buy now</a>
           <a class="btn btn-wa" id="heroWa" href="https://wa.me/919497282456" target="_blank" rel="noopener">
@@ -289,7 +289,7 @@ footer p { font-size: 13px; opacity: .8; }
       <dl class="facts">
         <div class="fact"><dt>Quantity</dt><dd>100 ml</dd></div>
         <div class="fact"><dt>Price</dt><dd>₹250</dd></div>
-        <div class="fact"><dt>Made</dt><dd>At home, Palakkad</dd></div>
+        <div class="fact"><dt>Delivery</dt><dd>₹50 Kerala · ₹80 outside</dd></div>
         <div class="fact"><dt>Best before</dt><dd>24 months from mfg.</dd></div>
       </dl>
     </div>
@@ -432,6 +432,7 @@ footer p { font-size: 13px; opacity: .8; }
           <div><span>Price</span><span id="l-price">₹250 × 1</span></div>
           <div><span>Delivery</span><span id="l-del">Free</span></div>
           <div class="total"><span>Total</span><span id="l-total">₹250</span></div>
+          <div class="hint" id="l-delnote"></div>
           <div class="hint" id="orderId"></div>
         </div>
       </aside>
@@ -463,7 +464,7 @@ footer p { font-size: 13px; opacity: .8; }
 const CONFIG = {
   brand: "Dr Anusha's Hair Secrets",
   price: 250,            // ₹ per bottle
-  delivery: 0,           // ₹ delivery charge per order (0 = free)
+  delivery: { kerala: 50, outside: 80 }, // ₹ per order; Kerala PIN codes start with 67, 68 or 69
   upiId: "9497282456@okbizaxis",
   payee: "RK Homeopathy", // name on the UPI account (Google Pay for Business)
   whatsapp: "919497282456"
@@ -473,7 +474,14 @@ const $ = (id) => document.getElementById(id);
 let qty = 1, unlocked = false, tab = "upi";
 const orderId = "DAH-" + Math.random().toString(36).slice(2, 7).toUpperCase();
 const rupee = (n) => "₹" + n.toLocaleString("en-IN");
-const total = () => qty * CONFIG.price + CONFIG.delivery;
+function deliveryInfo() {
+  const pin = $("f-pin").value.trim();
+  if (!/^\d{6}$/.test(pin)) return null;
+  const kerala = /^6[789]/.test(pin);
+  return { fee: kerala ? CONFIG.delivery.kerala : CONFIG.delivery.outside, area: kerala ? "Kerala" : "outside Kerala" };
+}
+const subtotal = () => qty * CONFIG.price;
+const total = () => subtotal() + (deliveryInfo()?.fee || 0);
 
 function details() {
   return {
@@ -486,7 +494,9 @@ function orderText(extra) {
   const d = details();
   return [
     "Hello Dr Anusha's Hair Secrets, I would like to order:",
-    "Home-made Hair Oil 100 ml x " + qty + " = " + rupee(total()),
+    "Home-made Hair Oil 100 ml x " + qty + " = " + rupee(subtotal()),
+    "Delivery (" + (deliveryInfo()?.area || "-") + "): " + rupee(deliveryInfo()?.fee || 0),
+    "Total: " + rupee(total()),
     "Order ID: " + orderId,
     "",
     "Name: " + d.name, "Mobile: " + d.phone,
@@ -513,8 +523,10 @@ function renderQR() {
 function update() {
   $("qty").value = qty; $("qty").textContent = qty;
   $("l-price").textContent = rupee(CONFIG.price) + " × " + qty;
-  $("l-del").textContent = CONFIG.delivery ? rupee(CONFIG.delivery) : "Free";
-  $("l-total").textContent = rupee(total());
+  const del = deliveryInfo();
+  $("l-del").textContent = del ? rupee(del.fee) + " (" + del.area + ")" : "Enter PIN code";
+  $("l-delnote").textContent = del ? "" : "Delivery: " + rupee(CONFIG.delivery.kerala) + " in Kerala, " + rupee(CONFIG.delivery.outside) + " outside Kerala, per order.";
+  $("l-total").textContent = del ? rupee(total()) : rupee(subtotal()) + " + delivery";
   $("upiAmt").textContent = rupee(total());
   $("onlineAmt").textContent = rupee(total());
   $("orderId").textContent = "Order ID " + orderId;
@@ -551,7 +563,7 @@ $("details").addEventListener("submit", (e) => {
   document.querySelector(".pay").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 ["f-name","f-phone","f-addr","f-city","f-pin"].forEach((id) => $(id).addEventListener("input", () => {
-  if (unlocked) { update(); }
+  update();
   $("toPay").textContent = "Continue to payment";
 }));
 
