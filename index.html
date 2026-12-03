@@ -192,6 +192,27 @@ form.details { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; ma
 .done b { font-size: 17px; }
 @media (max-width: 900px) { .order .wrap { grid-template-columns: 1fr; } .summary { position: static; order: -1; } }
 
+/* policies */
+.policies { background: var(--cream-2); }
+.pol-list { display: grid; gap: 12px; max-width: 820px; }
+.pol { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 84px); background: var(--white); border: 1.5px solid var(--line); border-radius: 16px; }
+.pol summary { list-style: none; cursor: pointer; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 18px; color: var(--brown-deep); }
+.pol summary::-webkit-details-marker { display: none; }
+.pol summary::after { content: "+"; font-size: 26px; line-height: 1; color: var(--brown); flex: none; }
+.pol[open] summary::after { content: "−"; }
+.pol[open] { border-color: var(--yellow); }
+.pol .pb { padding: 0 20px 20px; display: grid; gap: 12px; max-width: 68ch; }
+.pol .pb ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.pol .pb h4 { margin: 6px 0 0; font-size: 15px; color: var(--brown); }
+.pol .pb table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.pol .pb td, .pol .pb th { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.pol .pb th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+.updated { margin-top: 16px; font-size: 13px; color: var(--muted); }
+.agree { font-size: 13px; color: var(--muted); }
+.agree a, footer nav a { text-decoration: underline; text-underline-offset: 3px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+footer nav a { color: var(--cream-2); }
+
 /* contact + footer */
 .contact .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .contact .card { padding: 22px; border-radius: 18px; background: var(--cream-2); display: grid; gap: 8px; align-content: start; min-width: 0; }
@@ -237,6 +258,9 @@ footer p { font-size: 13px; opacity: .8; }
   .qty button { width: 48px; height: 48px; }
   .contact .card p { font-size: 17px; }
   footer p { font-size: 14px; }
+  .pol summary { font-size: 17px; padding: 16px; }
+  .pol .pb { padding: 0 16px 18px; }
+  .agree { font-size: 14px; }
 }
 
 /* mobile buy bar */
@@ -300,6 +324,7 @@ footer p { font-size: 13px; opacity: .8; }
       <a href="#ingredients">Ingredients</a>
       <a href="#how">How to use</a>
       <a href="#contact">Contact</a>
+      <a href="#policies">Policies</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="#order">Buy now</a>
   </div>
@@ -413,7 +438,7 @@ footer p { font-size: 13px; opacity: .8; }
             <div class="field full"><label for="f-addr">Address</label><textarea id="f-addr" name="address" autocomplete="street-address" placeholder="House name / number, street, landmark"></textarea><span class="err" id="e-addr"></span></div>
             <div class="field"><label for="f-city">Town / City</label><input id="f-city" name="city" autocomplete="address-level2" placeholder="Town or city"><span class="err" id="e-city"></span></div>
             <div class="field"><label for="f-pin">PIN code</label><input id="f-pin" name="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6-digit PIN"><span class="err" id="e-pin"></span></div>
-            <div class="field full"><button class="btn btn-primary" type="submit" id="toPay">Continue to payment</button><span class="small">We use these details only to deliver your order.</span></div>
+            <div class="field full"><button class="btn btn-primary" type="submit" id="toPay">Continue to payment</button><span class="small">We use these details only to deliver your order.</span><span class="agree">By placing an order you agree to our <a href="#delivery">Delivery</a>, <a href="#returns">Returns</a>, <a href="#refunds">Cancellation</a> and <a href="#privacy">Privacy</a> policies.</span></div>
           </form>
         </div>
 
@@ -493,11 +518,121 @@ footer p { font-size: 13px; opacity: .8; }
       <div class="card"><h3>Product details</h3><p>Mfg: Aug 2025<br>Best before 24 months from the month of manufacture.</p></div>
     </div>
   </section>
+
+  <section class="block policies" id="policies">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="script">Shop policies</div>
+        <h2>Delivery, returns and your privacy</h2>
+        <p>Please read these before you order. Tap a heading to open it.</p>
+      </div>
+      <div class="pol-list">
+
+        <details class="pol" id="delivery">
+          <summary>Delivery &amp; shipping</summary>
+          <div class="pb">
+            <ul>
+              <li>We dispatch within <b>1–2 working days</b> after your payment is confirmed.</li>
+              <li>Orders are sent by <b>India Post / Speed Post</b>. We share the tracking number on WhatsApp.</li>
+            </ul>
+            <table>
+              <tr><th>Delivery to</th><th>Charge per order</th><th>Usual time</th></tr>
+              <tr><td>Kerala (PIN starts 67, 68, 69)</td><td>₹50</td><td>3–5 working days</td></tr>
+              <tr><td>Rest of India</td><td>₹80</td><td>5–9 working days</td></tr>
+            </table>
+            <ul>
+              <li>The delivery charge is per order, not per bottle.</li>
+              <li>Delivery times are estimates. Delays by India Post, holidays or bad weather are outside our control.</li>
+              <li>Please give a complete address and a working mobile number. If a parcel comes back because of a wrong address, re-sending costs the delivery charge again.</li>
+              <li>We currently deliver within India only.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="pol" id="returns">
+          <summary>Returns &amp; replacement</summary>
+          <div class="pb">
+            <p>Hair oil is a personal-care product, so we <b>cannot accept returns</b> for a change of mind, once opened or unopened.</p>
+            <h4>Damaged, leaking or wrong item</h4>
+            <ul>
+              <li>Send a photo or video of the parcel and bottle on WhatsApp (+91 94972 82456) <b>within 48 hours of delivery</b>, with your order ID.</li>
+              <li>We will send a <b>replacement bottle free of cost</b>, including delivery. You do not need to send the damaged bottle back.</li>
+              <li>An unboxing video helps us process your claim quickly.</li>
+            </ul>
+            <p>Sediment at the bottom of the bottle is natural in a home-made oil and is not a defect.</p>
+          </div>
+        </details>
+
+        <details class="pol" id="refunds">
+          <summary>Cancellation &amp; refunds</summary>
+          <div class="pb">
+            <ul>
+              <li>You can cancel on WhatsApp <b>before the order is dispatched</b> for a full refund.</li>
+              <li>Once dispatched, an order cannot be cancelled.</li>
+              <li>If we cannot deliver to your PIN code or the product is out of stock, we refund the full amount.</li>
+              <li>Refunds go back to the <b>same UPI account</b> you paid from, within <b>5–7 working days</b>.</li>
+              <li>If you paid but did not get an order confirmation, message us with the payment screenshot and we will confirm or refund.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="pol" id="privacy">
+          <summary>Privacy policy</summary>
+          <div class="pb">
+            <h4>What we collect</h4>
+            <p>Your name, mobile number and delivery address, only when you place an order.</p>
+            <h4>How it reaches us</h4>
+            <p>This website does not store your details. When you order, your details go to us as a WhatsApp message that you send. Your UPI payment is made in your own UPI app; we never see your card, bank or UPI PIN.</p>
+            <h4>How we use it</h4>
+            <ul>
+              <li>To pack, post and track your order, and to contact you about it.</li>
+              <li>We share your name, address and phone number only with India Post for delivery.</li>
+              <li>We do not sell your details or send marketing messages without your permission.</li>
+            </ul>
+            <h4>Cookies and other services</h4>
+            <p>We do not use cookies or tracking. The page loads fonts from Google Fonts and the QR-code tool from Cloudflare (cdnjs), which can see your device's IP address when the page loads.</p>
+            <h4>Your choices</h4>
+            <p>Message us on WhatsApp to see, correct or delete the details we hold about you.</p>
+          </div>
+        </details>
+
+        <details class="pol" id="terms">
+          <summary>Terms of sale &amp; product use</summary>
+          <div class="pb">
+            <ul>
+              <li>All prices are in Indian Rupees. The product price is ₹250 for 100 ml; delivery is charged separately as shown at checkout.</li>
+              <li>An order is confirmed only after we receive your payment.</li>
+              <li><b>For external use only.</b> Shake well before use. Keep away from eyes and out of reach of children.</li>
+              <li>Do a patch test on a small area of skin before first use. Stop using it if you notice itching, redness or irritation.</li>
+              <li>This is a home-made hair-care oil. It is not a medicine and is not meant to diagnose, treat or cure any disease.</li>
+              <li>Ingredients: rosemary, tulsi, coconut oil, amla, black cumin. Best before 24 months from the month of manufacture.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="pol" id="grievance">
+          <summary>Seller details &amp; complaints</summary>
+          <div class="pb">
+            <table>
+              <tr><td>Seller</td><td>Dr Anusha's Hair Secrets (UPI payments received as RK Homeopathy)</td></tr>
+              <tr><td>Address</td><td>Krishnakripa, Ayyappankotta, Karimba Post, Palakkad 678597, Kerala</td></tr>
+              <tr><td>Phone / WhatsApp</td><td>+91 94972 82456</td></tr>
+              <tr><td>Grievance contact</td><td>Dr Anusha Rakesh</td></tr>
+            </table>
+            <p>We reply to complaints within <b>48 hours</b> and aim to resolve them within <b>30 days</b>.</p>
+          </div>
+        </details>
+
+      </div>
+      <p class="updated">Last updated: 3 December 2026</p>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <span class="logo">Dr Anusha's Hair Secrets</span>
+    <nav aria-label="Policies"><a href="#delivery">Delivery</a><a href="#returns">Returns</a><a href="#refunds">Cancellation &amp; refunds</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#grievance">Seller details</a></nav>
     <p>Home-made hair oil · Palakkad, Kerala · For external use only</p>
   </div>
 </footer>
@@ -648,6 +783,19 @@ try {
   new IntersectionObserver((es) => { $("buybar").style.transform = es[0].isIntersecting ? "translateY(120%)" : ""; }, { threshold: 0.05 })
     .observe($("order"));
 } catch (err) {}
+
+// open the matching policy when a policy link is used
+function openPolicy(id) {
+  const d = document.getElementById(id);
+  if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView({ block: "start" }); }
+}
+document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener("click", () => {
+  const id = a.getAttribute("href").slice(1);
+  const d = document.getElementById(id);
+  if (d && d.tagName === "DETAILS") setTimeout(() => openPolicy(id), 0);
+}));
+window.addEventListener("hashchange", () => openPolicy(location.hash.slice(1)));
+if (location.hash) openPolicy(location.hash.slice(1));
 
 update();
 </script>
